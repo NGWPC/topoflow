@@ -595,8 +595,19 @@ class BMI_component:
     #-------------------------------------------------------------------                     
     def get_value_ptr(self, long_var_name):
 
-        var_name = self.get_var_name( long_var_name )    
-        return getattr(self, var_name)
+        var_name = self.get_var_name( long_var_name )
+
+        try:
+            return getattr(self, var_name)
+        except Exception as e:
+            print('ERROR in BMI_base.get_value_ptr()')
+            print('    for var_name =', var_name)
+            print(str(e))
+            print('\n\n    Returning 0.')
+            return np.zeros((self.ny, self.nx), dtype='float32')
+
+        # var_name = self.get_var_name( long_var_name )    
+        # return getattr(self, var_name)
 
     #   get_value_ptr()
     #-------------------------------------------------------------------
