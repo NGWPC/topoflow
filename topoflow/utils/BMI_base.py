@@ -149,7 +149,11 @@ import numpy as np
 import os, os.path
 import sys
 import time
-import traceback        # (10/10/10)
+import traceback
+
+import logging
+from topoflow.utils import log_level_set        
+LOG = logging.getLogger('')
 
 #--------------------------------------------
 # (5/14/10. Can't be here because basins.py
@@ -168,7 +172,7 @@ from . import time_utils
 def unit_test():
 
     c = BMI_component()
-    print('Instantiated BMI component.')
+    LOG.info('Instantiated BMI component.')
 
 #   unit_test()
 #-----------------------------------------------------------------------
@@ -178,11 +182,11 @@ def unit_test():
 #     var_name = 'T_air_file'
 #     cmd = 'c.' + var_name + " = ''"
 #     exec( cmd, {}, locals() )
-#     print( "c.T_air_file = " + c.T_air_file )
-#     print( "locals() = ")
-#     print( locals() )
-#     ## print( "globals() = ")
-#     ## print( globals() )    
+#     LOG.info( "c.T_air_file = " + c.T_air_file )
+#     LOG.info( "locals() = ")
+#     LOG.info( locals() )
+#     ## LOG.info( "globals() = ")
+#     ## LOG.info( globals() )    
 #     
 # #   test1()
 #-----------------------------------------------------------------------
@@ -226,6 +230,9 @@ class BMI_component:
     #-------------------------------------------------------------------
     def initialize(self, cfg_file=None, mode="nondriver"):
 
+        #initialize logging
+        log_level_set()
+        
         self.status   = 'initializing'  # (OpenMI 2.0 convention)
         self.mode     = mode
         self.cfg_file = cfg_file
@@ -519,10 +526,10 @@ class BMI_component:
         if (COMPUTABLE):
             return np.float64( self.n_steps * self.dt )
         else:  
-            print('##############################################')
-            print(' ERROR: Unable to compute model stop_time.')
-            print('##############################################')
-            print(' ')
+            LOG.error('##############################################')
+            LOG.error(' ERROR: Unable to compute model stop_time.')
+            LOG.error('##############################################')
+            LOG.error(' ')
             return np.finfo("d").max
             ### return np.float64( -1 )           
             
@@ -575,9 +582,9 @@ class BMI_component:
         try:
             dest[:] = getattr(self, var_name)
         except:
-            print('ERROR in BMI_base.get_values()')
-            print('    for var_name =', var_name)
-            print('    Returning 0.')
+            LOG.error('ERROR in BMI_base.get_values()')
+            LOG.error('    for var_name =', var_name)
+            LOG.error('    Returning 0.')
 
             #-----------------------------------------           
             # Return array of zeros with right shape
@@ -623,8 +630,8 @@ class BMI_component:
 #             result = getattr(self, var_IDs_name)  ## (2/19/13)
 #             dest[:] = np.array(result, dtype='float64')
 #         except:
-#             print('ERROR in BMI_base.get_value_at_indices().')
-#             print('    Returning zeros.')
+#             LOG.error('ERROR in BMI_base.get_value_at_indices().')
+#             LOG.error('    Returning zeros.')
 #             dtype = self.get_var_type( long_var_name )
 #             dest[:] = np.zeros(len(IDs), dtype=dtype)
 #         return dest
@@ -847,10 +854,10 @@ class BMI_component:
         try:
             return self._att_map[ att_name.lower() ]
         except:
-            print('###################################################')
-            print(' ERROR: Could not find attribute: ' + att_name)
-            print('###################################################')
-            print(' ')
+            LOG.error('###################################################')
+            LOG.error(' ERROR: Could not find attribute: ' + att_name)
+            LOG.error('###################################################')
+            LOG.error(' ')
 
     #   get_attribute()
     #-------------------------------------------------------------------
@@ -864,10 +871,10 @@ class BMI_component:
         try:
             return amap[ att_name.lower() ]
         except:
-            print('######################################################')
-            print(' ERROR: Could not find grid attribute: ' + att_name)
-            print('######################################################')
-            print(' ')            
+            LOG.error('######################################################')
+            LOG.error(' ERROR: Could not find grid attribute: ' + att_name)
+            LOG.error('######################################################')
+            LOG.error(' ')            
 
     #   get_grid_attribute()
     #-------------------------------------------------------------------
@@ -922,15 +929,15 @@ class BMI_component:
                 # Python error messages will be displayed.
                 #-------------------------------------------
                 if (self.DEBUG):
-                    print('time_index =', self.time_index)
+                    LOG.info('time_index =', self.time_index)
                 self.update()
                 # self.update( -1 )  # (BMI later: use own dt)
             else:   
                 try:
                     self.update()
                 except:
-                    print('ERROR in run_model() method at:')
-                    print('   time_index =', self.time_index)
+                    LOG.error('ERROR in run_model() method at:')
+                    LOG.error('   time_index =', self.time_index)
                     self.status = 'failed'
                     self.DONE = True
 
@@ -1070,7 +1077,7 @@ class BMI_component:
             #-----------------------------------
             self.time_sec = self.time * self.sec_per_year  ####
         else:
-            print('### WARNING: time_units =', self.time_units, 'not recognized.')
+            LOG.warning('### WARNING: time_units =', self.time_units, 'not recognized.')
             self.time_sec = self.time
 
         #------------------------------------------
@@ -1141,7 +1148,7 @@ class BMI_component:
         #-----------------------------------------
         if (self.time_index == 0):
             istr = str(interval)
-            print('Will print values every ' + istr + ' seconds.')
+            LOG.info('Will print values every ' + istr + ' seconds.')
             
         #---------------------------------------------------
         # Note: Print the model time, in minutes, and the
@@ -1180,11 +1187,11 @@ class BMI_component:
             # var_str  = var_name + ' = ' + ("%10.5f" % var)
             # var_str  = var_str  + ' ' + units_name          
             #----------------------------------------     
-            print((time_str + ',  ' + var_str))
+            LOG.info((time_str + ',  ' + var_str))
             #-----------------------------------------------------
             if (PRINT_INDEX):
                 index = (self.time_index + 1)  # (starts at 0)
-                print('n =', index, 'of', self.n_steps)
+                LOG.info('n =', index, 'of', self.n_steps)
             #-----------------------------------------------------                
             self.last_print_time = time.time()
 
@@ -1284,9 +1291,9 @@ class BMI_component:
                        ### SUB_PROCESS=False) 
 
 
-        print(('Run time for ' + proc_name + ' = '))
-        print(self.get_run_time_string())
-        print(' ')
+        LOG.info(('Run time for ' + proc_name + ' = '))
+        LOG.info(self.get_run_time_string())
+        LOG.info(' ')
      
     #   print_run_time()
     #-------------------------------------------------------------------    
@@ -1294,7 +1301,7 @@ class BMI_component:
                            mode='nondriver'):
 
         if (mode == 'nondriver'):
-            print(comp_name + ': Finished.')
+            LOG.info(comp_name + ': Finished.')
             return
 
         if not(hasattr( self, 'in_directory' )):
@@ -1304,15 +1311,15 @@ class BMI_component:
         # Print the report
         #-------------------
         hline = ''.ljust(60, '-')
-        print(hline)
-        print(comp_name)
-        print(time.asctime())
-        print(' ')
-        print('Input directory:      ' + self.in_directory)
-        print('Output directory:     ' + self.out_directory)
-        print('Site prefix:          ' + self.site_prefix)
-        print('Case prefix:          ' + self.case_prefix)
-        print(' ')
+        LOG.info(hline)
+        LOG.info(comp_name)
+        LOG.info(time.asctime())
+        LOG.info(' ')
+        LOG.info('Input directory:      ' + self.in_directory)
+        LOG.info('Output directory:     ' + self.out_directory)
+        LOG.info('Site prefix:          ' + self.site_prefix)
+        LOG.info('Case prefix:          ' + self.case_prefix)
+        LOG.info(' ')
 
         #-----------------------------------
         # Construct sinulation time string
@@ -1325,16 +1332,16 @@ class BMI_component:
         #----------------------------
         run_time_str = self.get_run_time_string() 
 
-        print('Simulated time:      ' + sim_time_str)
-        print('Program run time:    ' + run_time_str)
-        print(' ')
-        print('Number of timesteps: ' + str(self.time_index))
-        print('Process timestep:    ' + str(self.dt) + sim_units)
-        print('Number of columns:   ' + str(self.nx))
-        print('Number of rows:      ' + str(self.ny))
-        print(' ')
-        print('Finished. (' + self.case_prefix + ')')
-        print(' ')
+        LOG.info('Simulated time:      ' + sim_time_str)
+        LOG.info('Program run time:    ' + run_time_str)
+        LOG.info(' ')
+        LOG.info('Number of timesteps: ' + str(self.time_index))
+        LOG.info('Process timestep:    ' + str(self.dt) + sim_units)
+        LOG.info('Number of columns:   ' + str(self.nx))
+        LOG.info('Number of rows:      ' + str(self.ny))
+        LOG.info(' ')
+        LOG.info('Finished. (' + self.case_prefix + ')')
+        LOG.info(' ')
 
         ## finish_str = ': Finished. (' + self.case_prefix + ')'
         ## print finish_str
@@ -1344,10 +1351,10 @@ class BMI_component:
     #-------------------------------------------------------------------    
     def print_traceback(self, caller_name='TopoFlow'):
 
-        print('################################################')
-        print(' ERROR encountered in ' + caller_name)
-        print('       Please check your input parameters.')
-        print('################################################')
+        LOG.error('################################################')
+        LOG.error(' ERROR encountered in ' + caller_name)
+        LOG.error('       Please check your input parameters.')
+        LOG.error('################################################')
         
         traceback.print_exc()
         
@@ -1364,7 +1371,7 @@ class BMI_component:
         # in the current working directory.
         #------------------------------------------
         if (self.DEBUG):
-            print('Process component: Reading grid info...')
+            LOG.debug('Process component: Reading grid info...')
         
         rti_file = (self.site_prefix + '.rti')
         self.grid_info_file = self.topo_directory + rti_file
@@ -1376,23 +1383,23 @@ class BMI_component:
             # created, as for Erode (see erode_base.py), then
             # it uses "out_directory" and "case_prefix". (2/17/13)
             #-------------------------------------------------------
-            print('ERROR: RTI file: ' + rti_file + ' not found in input directory:')
-            ## print('In the input_directory:')
-            print( self.topo_directory )
+            LOG.error('ERROR: RTI file: ' + rti_file + ' not found in input directory:')
+            ## LOG.error('In the input_directory:')
+            LOG.error( self.topo_directory )
             #-------------------------------------------------------
-            print('RTI file names usually begin with site_prefix')
-            print('   and are stored in the input (or topo) directory.')
-            print('In rare cases, they begin with the case_prefix')
-            print('   and are stored in the output directory.')
-            print('Looking in the output directory...')
-            print()
+            LOG.error('RTI file names usually begin with site_prefix')
+            LOG.error('   and are stored in the input (or topo) directory.')
+            LOG.error('In rare cases, they begin with the case_prefix')
+            LOG.error('   and are stored in the output directory.')
+            LOG.error('Looking in the output directory...')
+            LOG.error()
             rti_file = (self.case_prefix + '.rti') 
             self.grid_info_file = self.out_directory + rti_file
             info = rti_files.read_info( self.grid_info_file, SILENT=True )
             if (info == None):
-                print('ERROR: RTI file: ' + rti_file + ' not found in output directory.')
-                ## print('In the output_directory:')
-                print( self.out_directory )
+                LOG.error('ERROR: RTI file: ' + rti_file + ' not found in output directory.')
+                ## LOG.error('In the output_directory:')
+                LOG.error( self.out_directory )
                 sys.exit()   ####################
                 
         # print '##### In BMI_base.read_grid_info():'
@@ -1480,9 +1487,9 @@ class BMI_component:
         #        initialize_config_vars() method.
         #------------------------------------------------------------
         if (self.DEBUG):
-            print('Reading path info config file.')
-        # print( 'In read_path_info(), cfg_file =')
-        # print( self.cfg_file )         
+            LOG.debug('Reading path info config file.')
+        # LOG.debug( 'In read_path_info(), cfg_file =')
+        # LOG.debug( self.cfg_file )         
 
         #----------------------------------------------
         # Construct name of path info CFG file.
@@ -1501,10 +1508,10 @@ class BMI_component:
         # Does CFG file exist ?
         #------------------------
         if (self.DEBUG):
-            print('path_info_cfg =', path_info_cfg)
+            LOG.debug('path_info_cfg =', path_info_cfg)
         if not(os.path.exists(path_info_cfg)):
-            print('WARNING: path info CFG file not found:')
-            print('         ' + path_info_cfg)
+            LOG.warning('WARNING: path info CFG file not found:')
+            LOG.warning('         ' + path_info_cfg)
             return
 
         #---------------------------------------
@@ -1561,11 +1568,11 @@ class BMI_component:
         #        Also see read_grid_info() in this file.
         #--------------------------------------------------------------        
         if (self.DEBUG):
-            print('Reading time info config file.')
+            LOG.debug('Reading time info config file.')
 
-#         print ('In read_file_info, cfg_directory = ' + self.cfg_directory)
-#         print ('In read_file_info, cfg_file   = ' + self.cfg_file)
-#         print ('In read_file_info, cfg_prefix = ' + self.cfg_prefix)
+#         LOG.debug ('In read_file_info, cfg_directory = ' + self.cfg_directory)
+#         LOG.debug ('In read_file_info, cfg_file   = ' + self.cfg_file)
+#         LOG.debug ('In read_file_info, cfg_prefix = ' + self.cfg_prefix)
 
         #---------------------------------------------------
         # Create an empty time_info object with dummy info
@@ -1592,11 +1599,11 @@ class BMI_component:
         # Does CFG file exist ?
         #------------------------
         if (self.DEBUG):
-            print('cfg_file =', cfg_file)
+            LOG.debug('cfg_file =', cfg_file)
         if not(os.path.exists(cfg_file)):
-            print('WARNING: time info CFG file not found:')
-            print('         Using arbitrary defaults.')
-            print('         ' + cfg_file)
+            LOG.warning('WARNING: time info CFG file not found:')
+            LOG.warning('         Using arbitrary defaults.')
+            LOG.warning('         ' + cfg_file)
             #------------------
             # Set to defaults?
             #------------------
@@ -1680,10 +1687,10 @@ class BMI_component:
         #        this method to read settings from the file.
         #----------------------------------------------------------
         if not(self.SILENT):
-            print('Reading config file into component state.')
+            LOG.info('Reading config file into component state.')
 
-        # print '######## In read_config_file(): cfg_file =', self.cfg_file
-        # print '######## In read_config_file(): cfg_prefix =', self.cfg_prefix
+        # LOG.info '######## In read_config_file(): cfg_file =', self.cfg_file
+        # LOG.info '######## In read_config_file(): cfg_prefix =', self.cfg_prefix
 
         #############################################################
         # No longer needed; cfg_file is passed to BMI.initialize()
@@ -1701,10 +1708,10 @@ class BMI_component:
         # Does CFG file exist ?
         #------------------------
         if (self.DEBUG):
-            print('cfg_file =', self.cfg_file)
+            LOG.debug('cfg_file =', self.cfg_file)
         if not(os.path.exists(self.cfg_file)):
-            print('WARNING: cfg_file not found:')
-            print('         ' + self.cfg_file)
+            LOG.warning('WARNING: cfg_file not found:')
+            LOG.warning('         ' + self.cfg_file)
             return
 
         #-----------------------------
@@ -1926,9 +1933,9 @@ class BMI_component:
                         else:
                             exec( "self." + var_name + " = value_str", {}, locals() )
                 else:
-                    print('ERROR in BMI_base.read_config_file().')
-                    print('   Unsupported data type = ' + var_type + '.')
-                    print(' ')
+                    LOG.error('ERROR in BMI_base.read_config_file().')
+                    LOG.error('   Unsupported data type = ' + var_type + '.')
+                    LOG.error(' ')
 
                 last_var_name = var_name
                 last_value    = value     #### (2019-10-03, for Python 3)
@@ -2089,14 +2096,14 @@ class BMI_component:
         
         ## REPORT = True  # (to debug)
         if (REPORT):
-            print('Before calling set_directories()...')
-            print('cfg_file      =', self.cfg_file)
-            print('cur_directory =', os.getcwd() + os.sep )
-            print('in_directory  =', self.in_directory)
-            print('out_directory =', self.out_directory)
-#             print('site_prefix   =', self.site_prefix)
-#             print('case_prefix   =', self.case_prefix)
-            print()
+            LOG.info('Before calling set_directories()...')
+            LOG.info('cfg_file      =', self.cfg_file)
+            LOG.info('cur_directory =', os.getcwd() + os.sep )
+            LOG.info('in_directory  =', self.in_directory)
+            LOG.info('out_directory =', self.out_directory)
+#             LOG.info('site_prefix   =', self.site_prefix)
+#             LOG.info('case_prefix   =', self.case_prefix)
+            LOG.info()
 
         #--------------------------------------    
         # Set the cfg_directory from cfg_file
@@ -2213,17 +2220,17 @@ class BMI_component:
         self.met_directory  = met_dir
         self.misc_directory = misc_dir                                         
         if (REPORT):
-            print('After calling set_directories()...')
-            print('cfg_directory  =', cfg_dir)
-            print('in_directory   =', in_dir)
-            print('out_directory  =', out_dir)
-            print('topo_directory =', topo_dir)
-            print('soil_directory =', soil_dir)
-            print('met_directory  =', met_dir)
-            print('misc_directory =', misc_dir)
-#             print('site_prefix   =', self.site_prefix)
-#             print('case_prefix   =', self.case_prefix)
-            print()
+            LOG.info('After calling set_directories()...')
+            LOG.info('cfg_directory  =', cfg_dir)
+            LOG.info('in_directory   =', in_dir)
+            LOG.info('out_directory  =', out_dir)
+            LOG.info('topo_directory =', topo_dir)
+            LOG.info('soil_directory =', soil_dir)
+            LOG.info('met_directory  =', met_dir)
+            LOG.info('misc_directory =', misc_dir)
+#             LOG.info('site_prefix   =', self.site_prefix)
+#             LOG.info('case_prefix   =', self.case_prefix)
+            LOG.info()
                
     #   set_directories()
     #-------------------------------------------------------------------
