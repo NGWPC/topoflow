@@ -603,7 +603,7 @@ class BMI_component:
             print('ERROR in BMI_base.get_value_ptr()')
             print('    for var_name =', var_name)
             print(str(e))
-            print('\n\n    Returning 0.')
+            print('\tReturning 0.\n')
             return np.zeros((self.ny, self.nx), dtype='float32')
 
         # var_name = self.get_var_name( long_var_name )    
