@@ -70,7 +70,9 @@ def run_model( cfg_file=None, SILENT=False ):
     #       calls prepare_inputs_for_ngen_basin(). This creates
     #       an instance of get_inputs() class, defined in
     #       prepare_inputs.py.
-    #------------------------------------------------------------     
+    #------------------------------------------------------------  
+
+    print("main_ngen : cfg_file : {}".format(cfg_file))
     tf.run_model( cfg_file=cfg_file )
 
 #   run_model()

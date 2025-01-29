@@ -1263,7 +1263,6 @@ class channels_component( BMI_base.BMI_component ):
         self.f = self.initialize_grid( 0, dtype=dtype )
         self.d = self.initialize_grid( 0, dtype=dtype )
         self.d += self.d0  # (Add initial depth, if any.)
-
         #------------------------------------------
         # Use a constant velocity (Test: 5/18/15)
         #------------------------------------------
@@ -1295,7 +1294,6 @@ class channels_component( BMI_base.BMI_component ):
         self.tau    = self.initialize_grid( 0, dtype=dtype )
         self.u_star = self.initialize_grid( 0, dtype=dtype)
         self.froude = self.initialize_grid( 0, dtype=dtype )
-                        
         #---------------------------------------
         # These are used to check mass balance
         #---------------------------------------
@@ -1401,7 +1399,6 @@ class channels_component( BMI_base.BMI_component ):
         self.initialize_outlet_values()
         self.initialize_peak_values()
         self.initialize_min_and_max_values()  ## (2/3/13)
-
     #   initialize_computed_vars()
     #-------------------------------------------------------------
     def initialize_diversion_vars(self):

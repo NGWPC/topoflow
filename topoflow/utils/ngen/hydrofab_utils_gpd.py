@@ -308,9 +308,13 @@ class catchment:
         #   specified in the VRT metadata. So must divide by 100.
         #-----------------------------------------------------------
         print('Opening VRT file in S3 bucket...')
+    
         bucket_name = 'nextgen-hydrofabric/'   # (AWS S3 bucket name)
         dem_file = 'dem.vrt'
         vrt_path = '/vsis3/' + bucket_name + dem_file
+        print("bucket_name : {}".format(bucket_name))
+        print("vrt_path : {}".format(vrt_path))
+        print("calling  gdal.Open on {}".format(vrt_path))
         vrt_unit = gdal.Open( vrt_path )
 
         #--------------------------------------------------------

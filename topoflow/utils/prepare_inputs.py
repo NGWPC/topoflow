@@ -1157,12 +1157,16 @@ class get_inputs():
         #------------------------------------       
         # Create a DEM for cat-id catchment
         #------------------------------------
+        print("prepare_input: calling get_dem" )
+        
+        print("cat_id_str : {}".format(cat_id_str))
+        print("DEM_out_file={}".format(DEM_out_file))
+        
         dem = c.get_dem(cat_id_str=cat_id_str,   #########
                 RESAMPLE_ALGO='bilinear',
                 CLIP_GEO=GEO, CLIP_ALBERS=ALBERS,
                 zfactor=100, REPORT=True, SAVE_DEM=True,
                 DEM_out_file=DEM_out_file)
-                
         self.out_bounds   = c.DEM_bounds
         self.out_xres_sec = c.DEM_xres  ####################
         self.out_yres_sec = c.DEM_yres  ####################     

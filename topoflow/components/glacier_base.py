@@ -199,6 +199,7 @@ class glacier_component( BMI_base.BMI_component ):
         # Initialize computed vars
         #---------------------------
         self.check_input_types()  # (maybe not used yet)
+        print("\nIts Glacier !!")
         self.initialize_computed_vars()  # (h_snow, h_swe, etc.)
 
         self.open_output_files()

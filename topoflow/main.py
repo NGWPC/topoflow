@@ -29,9 +29,15 @@ def run_model( driver_comp_name ='topoflow_driver',
     f = emeli.framework()
     examples_dir = emeli.paths['examples']
     ## examples_dir = f.paths['examples']
-    
+
+   
     if (cfg_directory == None):
         cfg_directory = examples_dir + 'Treynor_Iowa_30m/'
+
+    print("main")    
+    print("cfg_directory : {}".format(cfg_directory))
+    print("cfg_prefix : {}".format(cfg_prefix))
+    print("driver_comp_name : {}".format(driver_comp_name))
 
     f.run_model( driver_comp_name =driver_comp_name ,
                  cfg_prefix=cfg_prefix,

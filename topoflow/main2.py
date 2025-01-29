@@ -39,7 +39,8 @@ def run_model( cfg_file=None, cat_id_str='cat-209',
         else:
             cfg_file = tf.get_test_cfg_file( test='Treynor_June_07_67' )
         # cfg_file = tf.get_test_cfg_file( test='Treynor_June_20_67' )
-        
+
+    print("main2 : cfg_file : {}".format(cfg_file))
     tf.run_model( cfg_file=cfg_file )
 
 #   run_model()

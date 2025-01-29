@@ -354,6 +354,8 @@ class multi_bmi( BMI_base.BMI_component ):
             print('       <cfg_prefix>_multi-bmi.cfg')
             return
         self.cfg_file = cfg_file
+
+        print("\nmulti_bmi : cfg_file : {}".format(cfg_file))
         
         #-------------------
         # Default settings
@@ -583,6 +585,7 @@ class multi_bmi( BMI_base.BMI_component ):
         # repository path "repo_path".
         #-----------------------------------------------------
         provider_file = (cfg_directory + os.sep + cfg_prefix + '_providers.txt')
+        print("multi_bmi : provider_file : {}".format(provider_file))
         # self.provider_file = (cfg_prefix + '_providers.txt')
         self.provider_file = provider_file
         self.read_provider_file()
@@ -792,6 +795,8 @@ class multi_bmi( BMI_base.BMI_component ):
     
         """Get number of input variables."""
         input_names = self.get_input_var_names()
+        print("input_names : ")
+        print(input_names)
         return len(input_names)
 
     #   get_input_item_count()
@@ -800,6 +805,8 @@ class multi_bmi( BMI_base.BMI_component ):
     
         """Get number of output variables."""
         output_names = self.get_output_var_names()
+        print(output_names)
+        return len(output_names)
         return len(output_names)
 
     #   get_output_item_count()

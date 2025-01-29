@@ -598,6 +598,7 @@ class catchment:
             ### CLIP_ALBERS=True
         if (SAVE_DEM and (DEM_out_file is None)):
             DEM_out_file = cat_id_str + '_rawDEM.tif'
+            print("DEM_out_file = {}".format(DEM_out_file))
             # DEM_out_file = cat_id_str + '_DEM.tif'
            
         #--------------------------------------------------------  
@@ -669,7 +670,7 @@ class catchment:
         print('Opening VRT file in AWS S3 bucket...')
         ## bucket_name  = 'lynker-spatial.s3-us-west-2.amazonaws.com/'
         ## bucket_name += 'gridded-resources/'
-        bucket_name  = 'lynker-spatial/gridded-resources/' # (AWS S3)
+        bucket_name  = 'ngwpc-dev/lynker-spatial/gridded-resources/' # (AWS S3)
         dem_file = 'dem.vrt'
         vrt_path = '/vsis3/' + bucket_name + dem_file
         vrt_unit = gdal.Open( vrt_path )
