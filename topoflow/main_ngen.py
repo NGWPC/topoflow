@@ -27,7 +27,7 @@ class tf36_bmi( multi_bmi.multi_bmi ):
 
 #-----------------------------------------------------------------------
 def run_model( cfg_file=None, SILENT=False ):
-
+    print("cfg_file 1 : {}".format(cfg_file))
     #--------------------------------------------------------------
     # Note: The purpose of this function is to run TopoFlow using
     #       the multi-BMI mechanism (one BMI exposed to NextGen)
@@ -71,6 +71,7 @@ def run_model( cfg_file=None, SILENT=False ):
     #       an instance of get_inputs() class, defined in
     #       prepare_inputs.py.
     #------------------------------------------------------------     
+    print("running model")
     tf.run_model( cfg_file=cfg_file )
 
 #   run_model()

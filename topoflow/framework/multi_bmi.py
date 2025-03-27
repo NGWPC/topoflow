@@ -299,6 +299,7 @@ class multi_bmi( BMI_base.BMI_component ):
     secs_per_day   = 24  * secs_per_hour 
     secs_per_year  = 365 * secs_per_day
     secs_per_month = secs_per_year / 12     # An approximation
+    print("multi BMI")
 
     _att_map = {
         'model_name':      'TopoFlow_Multi_BMI',
@@ -314,6 +315,7 @@ class multi_bmi( BMI_base.BMI_component ):
     #-------------------------------------------------------------------
     def __init__( self, SILENT=False ):
 
+        SILENT = False
         self.SILENT = SILENT
         if not(self.SILENT):
             print('Paths for this package:')
