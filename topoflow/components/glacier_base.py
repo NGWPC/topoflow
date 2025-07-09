@@ -1231,4 +1231,16 @@ class glacier_component( BMI_base.BMI_component ):
             model_output.add_values_at_IDs( self, time, self.M_total, 'tmr', IDs )
             
     #   save_pixel_values()
+    
+    
+    def save_state_dict(self):
+        state = super().save_state_dict()
+        state["previous_swe"] = self.previous_swe
+        state["previous_h_snow"] = self.previous_h_snow
+        # enfoce max ice meltrate
+        state["IM"] = self.IM
+        # update snowpack cold content
+        state["Eccs"] = self.Eccs
+        return state
+    
     #-------------------------------------------------------------------

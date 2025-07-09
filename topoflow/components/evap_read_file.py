@@ -276,6 +276,12 @@ class evap_component( evap_base.evap_component ):
         
     #   close_input_files()
     #-------------------------------------------------------------------
+
+    def save_state_dict(self):
+        state = super().save_state_dict()
+        state["ET"] = self.ET
+        return state
+
 #-----------------------------------------------------------------------
 def RTG_to_RTS( RTG_prefix, new_RTS_file,
                 nx=None, ny=None, dtype='float32' ):

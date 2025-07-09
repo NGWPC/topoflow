@@ -501,3 +501,11 @@ class evap_component(evap_base.evap_component):
 ###   Energy_Balance_ET_Rate
 #-----------------------------------------------------------------------
 
+    def save_state_dict(self):
+        state = super().save_state_dict()
+        state["K_soil"] = self.K_soil
+        state["soil_x"] = self.soil_x
+        state["T_soil_x"] = self.T_soil_x
+        state["ET"] = self.ET
+        return state
+        

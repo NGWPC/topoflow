@@ -1375,4 +1375,53 @@ class d8_component( d8_base.d8_component ):
 
     #   update_aspect_grid()
     #-------------------------------------------------------------------
-    
+
+    def save_state_dict(self):
+        state = super().save_state_dict()    
+        # update_flow_grid
+        state["d8_grid"] = self.d8_grid
+        # update_parent_ID_grid
+        state["parent_ID_grid"] = self.parent_ID_grid
+        # update_parent_IDs
+        state["parent_IDs"] = self.parent_IDs
+        # update_flow_from_IDs
+        state["w1"] = self.w1
+        state["n1"] = self.n1
+        state["w2"] = self.w2
+        state["n2"] = self.n2
+        state["w3"] = self.w3
+        state["n3"] = self.n3
+        state["w4"] = self.w4
+        state["n4"] = self.n4
+        state["w5"] = self.w5
+        state["n5"] = self.n5
+        state["w6"] = self.w6
+        state["n6"] = self.n6
+        state["w7"] = self.w7
+        state["n7"] = self.n7
+        state["w8"] = self.w8
+        state["n8"] = self.n8
+        # update_flow_to_IDs
+        state["p1"] = self.p1
+        state["p1_OK"] = self.p1_OK
+        state["p2"] = self.p2
+        state["p2_OK"] = self.p2_OK
+        state["p3"] = self.p3
+        state["p3_OK"] = self.p3_OK
+        state["p4"] = self.p4
+        state["p4_OK"] = self.p4_OK
+        state["p5"] = self.p5
+        state["p5_OK"] = self.p5_OK
+        state["p6"] = self.p6
+        state["p6_OK"] = self.p6_OK
+        state["p7"] = self.p7
+        state["p7_OK"] = self.p7_OK
+        state["p8"] = self.p8
+        state["p8_OK"] = self.p8_OK
+        # update_flow_width_grid
+        state["dw"] = self.dw
+        # update_flow_length_grid
+        state["ds"] = self.ds
+        # update_area_grid
+        state["A"]
+        return state

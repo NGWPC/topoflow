@@ -146,6 +146,7 @@
 #-----------------------------------------------------------------------
 
 import numpy as np
+import pickle
 import os, os.path
 import sys
 import time
@@ -2431,5 +2432,31 @@ class BMI_component:
     #   is_grid()
     #---------------------------------------------------------------------
 
+    def _can_save_state(self):
+        """Models that can save state must override this function to pass."""
+        return False
+
+
+    def save_state_dict(self):
+        # all BMI models have similar time updates
+        if not self._can_save_state():
+            raise NotImplementedError("This model does not have save state implemented yet.")
+        return {
+            "time": self.time,
+            "time_sec": self.time_sec,
+            "time_min": self.time_min,
+            "status": self.status
+        }
+
+
+    def save_state(self):
+        return pickle.dumps(self.save_state_dict())
+
+
+    def load_state(self, data):
+        if isinstance(data, bytes):
+            data = pickle.loads(data)
+        for name, value in data.items():
+            setattr(self, name, value)
     
     

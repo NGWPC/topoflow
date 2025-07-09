@@ -532,6 +532,12 @@ class infil_component(infil_base.infil_component):
 ##        self.Zw_ts_file = (self.case_prefix + '_0D-Zw.txt')
 
     #   update_outfile_names()   
+
+    def save_state_dict(self):
+        state = super().save_state_dict()
+        # Smith_Parlange_Infil_Rate_v1
+        state["v0"] = self.v0
+        return state
     #-------------------------------------------------------------------  
 
 #-----------------------------------------------------------------------

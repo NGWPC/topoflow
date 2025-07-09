@@ -1610,6 +1610,29 @@ class infil_component( BMI_base.BMI_component):
 ##    #   save_cubes_old()
 ##    #-------------------------------------------------------------------
 
- 
+    def save_state_dict(self):
+        state = super().save_state_dict()
+        # read input file
+        state["Ks"] = self.Ks
+        state["Ki"] = self.Ki
+        state["qs"] = self.qs
+        state["qi"] = self.qi
+        state["G"] = self.G
+        state["gam"] = self.gam
+        # update surface influx
+        state["P_total"] = self.P_total
+        # adjust infil rate
+        state["IN"] = self.IN
+        # update_v0_integral
+        state["vol_v0"] = self.vol_v0
+        state["vol_IN"] = self.vol_IN
+        # update_Rg
+        state["Rg"] = self.Rg
+        state["r_last"] = self.r_last
+        # update_Rg_integral
+        state["vol_Rg"] = self.vol_Rg
+        # update_I
+        state["I"] = self.I
+        return state
 
 

@@ -505,6 +505,15 @@ class infil_component( infil_base.infil_component ):
 ##        self.Zw_ts_file = (self.case_prefix + '_0D-Zw.txt')
 
     #   update_outfile_names()   
+
+    def save_state_dict(self):
+        state = super().save_state_dict()
+        # Green_Ampt_Infil_Rate_v1
+        state["fc"] = self.fc
+        state["v0"] = self.v0
+        state["tp"] = self.tp
+        state["fp"] = self.fp
+        return state
     #-------------------------------------------------------------------  
 
 #-----------------------------------------------------------------------

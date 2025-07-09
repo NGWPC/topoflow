@@ -698,5 +698,10 @@ class evap_component( BMI_base.BMI_component):
     #   save_pixel_values()
     #---------------------------------------------------------------------
 
-    
+    def save_state_dict(self):
+        state = super().save_state_dict()
+        # add state that's updated in all child updates
+        state["Qc"] = self.Qc
+        state["vol_ET"] = self.vol_ET
+        return state
         

@@ -1059,5 +1059,14 @@ class ice_component( BMI_base.BMI_component ):
     #   save_pixel_values()
     #-------------------------------------------------------------------
 
-    
+
+    def save_state_dict(self):
+        state = super().save_state_dict()
+        state["h_ice"] = self.h_ice
+        state["z_ice"] = self.z_ice
+        state["mr_ice"] = self.mr_ice
+        state["conserveIce"] = self.conserveIce
+        state["dt"] = self.dt
+        state["dt_min"] = self.dt_min
+        return state
         

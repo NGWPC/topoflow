@@ -302,5 +302,11 @@ class satzone_component( satzone_base.satzone_component ):
 #         print ' '
                 
     #   update_water_volume_change()
+
+    def save_state_dict(self):
+        state = super().save_state_dict()
+        # update_water_volume_change
+        state["Rg"] = self.Rg
+        return state
     #-------------------------------------------------------------------
 

@@ -2889,6 +2889,75 @@ class met_component( BMI_base.BMI_component ):
 
             
     #   save_pixel_values()
+
+    def save_state_dict(self):
+        state = super().save_state_dict()
+        # read_input_files
+        state["P"] = self.P
+        state["T_air"] = self.T_air
+        state["T_surf"] = self.T_surf
+        state["RH"] = self.RH
+        state["p0"] = self.p0
+        state["uz"] = self.uz
+        state["z"] = self.z
+        state["z0_air"] = self.z0_air
+        state["albedo"] = self.albedo
+        state["em_surf"] = self.em_surf
+        state["dust_atten"] = self.dust_atten
+        state['cloud_factor'] = self.cloud_factor
+        state["canopy_factor"] = self.canopy_factor
+        # update_P_integral
+        state["vol_P"] = self.vol_P
+        # update_P_max
+        state["P_max"] = self.P_max
+        # update_P_rain
+        state["P_rain"] = self.P_rain
+        # update_P_snow
+        state["P_snow"] = self.P_snow
+        # update_P_rain_integral
+        state["vol_PR"] = self.vol_PR
+        # update_P_snow_integral
+        state["vol_PS"] = self.vol_PS
+        if not self.PRECIP_ONLY:
+            # update_saturation_vapor_pressure
+            state["e_sat_surf"] = self.e_sat_surf
+            state["e_sat_air"] = self.e_sat_air
+            # update_vapor_pressure
+            state["e_surf"] = self.e_surf
+            state["e_air"] = self.e_air
+            # update_dew_point
+            state["T_dew"] = self.T_dew
+            # update_T_surf
+            state["T_surf"] = self.T_surf
+            # update_bulk_richardson_number
+            state["Ri"] = self.Ri
+            # update_bulk_aero_conductance
+            state["Dn"] = self.Dn
+            state["Dh"] = self.Dh
+            state["De"] = self.De
+            # update_sensible_heat_flux
+            state["Qh"] = self.Qh
+            # update_precipitable_water_content
+            state["W_p"] = self.W_p
+            # update_latent_heat_flux
+            state["Qe"] = self.Qe
+            # update_julian_day
+            state["year"] = self.year
+            state["julian_day"] = self.julian_day
+            state["TSN_offset"] = self.TSN_offset
+            # update_albedo
+            state["P_snow_3day_grid"] = self.P_snow_3day_grid
+            state["n"] = self.n
+            state["albedo"] = self.albedo
+            # update_net_shortwave_radiation
+            state["Qn_SW"] = self.Qn_SW
+            # update_em_air
+            state["em_air"] = self.em_air
+            # update_net_longwave_radiation
+            state["Qn_LW"] = self.Qn_LW
+            # update_net_energy_flux
+            state["Q_sum"] = self.Q_sum
+        return state
     #-------------------------------------------------------------------
 #---------------------------------------------------------------------------------
 def compare_em_air_methods():

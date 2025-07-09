@@ -779,5 +779,38 @@ class glacier_component( glacier_base.glacier_component ):
         if (self.h_active_layer_type != 'Scalar'): self.h_active_layer_unit.close()
 
     #   close_input_files()    
+    
+    def _can_save_state(self):
+        return True
+
+    def save_state_dict(self):
+        state = super().save_state_dict()
+        # read file
+        state["Cp_snow"] = self.Cp_snow
+        state["T0"] = self.T0
+        state["h0_snow"] = self.h0_snow
+        state["rho_snow"] = self.rho_snow
+        state["h0_swe"] = self.h0_swe
+        state["Cp_ice"] = self.Cp_ice
+        state["h0_ice"] = self.h0_ice
+        state["rho_ice"] = self.rho_ice
+        state["h0_iwe"] = self.h0_iwe
+        state["h_active_layer"] = self.h_active_layer
+        # update ice meltrate
+        state["Ecci"] = self.Ecci
+        # update IM integral
+        state["vol_IM"] = self.vol_IM
+        # update combined meltrate
+        state["M_total"] = self.M_total
+        # update iwe
+        state["h_iwe"] = self.h_iwe
+        # update density ratio
+        state["ws_density_ratio"] = self.ws_density_ratio
+        # update snow depth
+        state["h_snow"] = self.h_snow
+        # update ice depth
+        state["h_ice"] = self.h_ice
+        return state
+    
     #-------------------------------------------------------------------    
 #-------------------------------------------------------------------------  

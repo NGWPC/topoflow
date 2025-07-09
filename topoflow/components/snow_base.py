@@ -930,4 +930,21 @@ class snow_component( BMI_base.BMI_component ):
             model_output.add_values_at_IDs( self, time, self.Ecc, 'cc', IDs )
 
     #   save_pixel_values()
+
+    def save_state_dict(self):
+        state = super().save_state_dict()
+        # read_input_files
+        # update_meltrate
+        # enforce_max_meltrate
+        state["SM"] = self.SM
+        # update_SM_integral
+        state["vol_SM"] = self.vol_SM
+        # update_cold_content
+        # update_swe
+        state["h_swe"] = self.h_swe
+        # update_density_ratio
+        state["density_ratio"] = self.density_ratio
+        # update_depth
+        state["h_snow"] = self.h_snow
+        return state
     #------------------------------------------------------------------- 

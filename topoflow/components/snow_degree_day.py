@@ -441,3 +441,15 @@ class snow_component( snow_base.snow_component ):
 
     #   close_input_files()    
     #-------------------------------------------------------------------
+
+    def save_state_dict(self):
+        state = super().save_state_dict()
+        # read_input_files
+        state["c0"] = self.c0
+        state["T0"] = self.T0
+        state["rho_snow"] = self.rho_snow
+        state["h0_snow"] = self.h0_snow
+        state["h0_swe"] = self.h0_swe
+        # update_meltrate
+        # state["SM"] = self.SM
+        return state

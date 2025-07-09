@@ -41,6 +41,7 @@
 
 import numpy as np
 
+import pickle
 import os
 import socket          # (to get hostname)
 import suds.client
@@ -817,3 +818,8 @@ class HIS_component(BMI_base.BMI_component):
     #   save_pixel_values()
     #-------------------------------------------------------------------
 
+    def save_state_dict(self):
+        # doesn't seem to have an output from update
+        state = { }
+        return state
+    

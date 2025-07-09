@@ -158,7 +158,7 @@ flag in their CFG file.
 #-----------------------------------------------------------------------
 
 import numpy as np
-import copy, os, os.path, sys
+import copy, os, os.path, sys, pickle
 
 from topoflow.utils import BMI_base
 from topoflow.utils import file_utils
@@ -4260,6 +4260,53 @@ class channels_component( BMI_base.BMI_component ):
     #   remove_bad_slopes
     #-------------------------------------------------------------------
     
+    def save_state_dict(self):
+        state = super(channels_component, self).save_state_dict()
+        state.update({
+            "time_index": self.time_index,
+            "time": self.time,
+            "time_sec": self.time_sec,
+            "time_min": self.time_min,
+            "R": self.R,
+            "vol_R": self.vol_R,
+            "Qc": self.Qc,
+            "vol": self.vol,
+            "vol_stored": self.vol_stored,
+            "d": self.d,
+            "d_is_pos": self.d_is_pos,
+            "d_is_zero": self.d_is_zero,
+            "tau": self.tau,
+            "u_star": self.u_star,
+            "f": self.f,
+            "u": self.u,
+            "froude": self.froude,
+            "Q_outlet": self.Q_outlet,
+            "u_outlet": self.u_outlet,
+            "d_outlet": self.d_outlet,
+            "f_outlet": self.f_outlet,
+            "Q_peak": self.Q_peak,
+            "T_peak": self.T_peak,
+            "u_peak": self.u_peak,
+            "Tu_peak": self.Tu_peak,
+            "d_peak": self.d_peak,
+            "Td_peak": self.Td_peak,
+            "vol_Q": self.vol_Q,
+            "vol_edge": self.vol_edge,
+        })
+        if self.FLOOD_OPTION:
+            state["Qf"] = self.Qf
+            state["Q"] = self.Q
+            state["vol_chan"] = self.vol_chan
+            state["vol_flood"] = self.vol_flood
+            state["d_flood"] = self.d_flood
+        if not self.DYNAMIC_WAVE:
+            state["Rh"] = self.Rh
+            state["A_wet"] = self.A_wet
+            state["P_wet"] = self.P_wet
+        if not self.KINEMATIC_WAVE:
+            state["S_free"] = self.S_free
+        return state
+
 #-------------------------------------------------------------------
 def Trapezoid_Rh(d, wb, theta):
 

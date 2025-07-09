@@ -5539,3 +5539,55 @@ class erosion_component( erode_base.erosion_component ):
     #   save_final_grids()
     #-------------------------------------------------------------------
 
+    def save_state_dict(self):
+        state = super().save_state_dict()
+        # update
+        state["flux_cap_grid"] = self.flux_cap_grid
+        # update_active_ID
+        state["n_heap"] = self.n_heap
+        state["active_ID"] = self.active_ID
+        state["T_min"] = self.T_min
+        state["last_active_ID"] = self.last_active_ID
+        state["active_ID_count"] = self.active_ID_count
+        state["max_active_ID_count"] = self.max_active_ID_count
+        # update_T_clock
+        state["T_clock"] = self.T_clock
+        state["dt"] = self.dt
+        # update_DEM
+        state["DEM"] = self.DEM
+        state["DEM_min"] = self.DEM_min
+        state["DEM_max"] = self.DEM_max
+        state["update_count"] = self.update_count
+        state["dz_max"] = self.dz_max
+        state["dz_max_vec"] = self.dz_max_vec
+        state["dz_min"] = self.dz_min
+        # update_T_last_grid
+        state["T_last"] = self.T_last
+        # reset_zone_IDs
+        state["zone_IDs"] = self.zone_IDs
+        state["zone_IDs_index"] = self.zone_IDs_index
+        state["all_now_IDs"] = self.all_now_IDs
+        state["all_now_IDs_index"] = self.all_now_IDs_index
+        state["total_n_now"] = self.total_n_now
+        # update_slope_grid
+        state["S"] = self.S
+        # update_Q_grid
+        state["Q"] = self.Q
+        # update_Qs_grid
+        state["Qs"] = self.Qs
+        # update_D_grid
+        state["D"] = self.D
+        # update_dz_dt_grid
+        state["dz_dt"] = self.dz_dt
+        # update_dt_grid6
+        state["dt_grid"] = self.dt_grid
+        state["dt_min"] = self.dt_min
+        state["dt_max"] = self.dt_max
+        raise NotImplementedError("This module has not been configured for save states.")
+
+
+        # update_d8_vars
+        state_d8 = self.d8.save_state_dict()
+        state_d8["IDs"] = self.d8.IDs
+        state["d8"] = state_d8
+        return state

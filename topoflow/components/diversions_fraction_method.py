@@ -76,7 +76,7 @@
 #---------------------------------------------------------------------
 
 import numpy as np
-
+import pickle
 import glob
 import os
 
@@ -729,6 +729,13 @@ class diversions_component( diversions_base.diversions_component ):
     #   update_canals()
     #--------------------------------------------------------------------------
 
+    def save_state_dict(self):
+        state = super(diversions_component, self).save_state_dict()
+        state["Q_sources"] = self.Q_sources
+        state["Q_sinks"] = self.Q_sinks
+        state["canal_Q"] = self.canal_Q
+        state["Q_canals_out"] = self.Q_canals_out
+        return state
 
     
 

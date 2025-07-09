@@ -48,6 +48,7 @@
 #-----------------------------------------------------------------------
 
 import numpy as np
+import pickle
 import os.path
 import time
 #----------------------
@@ -1375,3 +1376,37 @@ class erosion_component( erode_base.erosion_component ):
     #   save_final_grids()
     #-------------------------------------------------------------------
     
+    def save_state_dict(self):
+        state = super().save_state_dict()
+        # update_R_integral
+        state["vol_R"] = self.vol_R
+        # update_U_integral
+        state["vol_U"] = self.vol_U
+        # update_DEM_edge_values
+        state["DEM"] = self.DEM
+        # fill_pits_in_DEM
+        if self.FILL_PITS:
+            state["DEM_min"] = self.DEM_min
+            state["DEM_max"] = self.DEM_max
+        # update_d8_vars
+        state_d8 = self.d8.save_state_dict()
+        # state_d8["A"] = self.d8.A    # A already saved by d8
+        state["d8"] = state_d8
+        # update_slope_grid
+        state["S"] = self.S
+        # update_Q_grid
+        state["Q"] = self.Q
+        # update_Qs_grid
+        state["Qs"] = self.Qs
+        # update_dz_dt_grid
+        state["dz_dt"] = self.dz_dt
+        # update_dt_grid > update_dt_grid_method1
+        state["dt_grid"] = self.dt_grid
+        state["dt_min"] = self.dt_min
+        state["dt_max"] = self.dt_max
+        # update_DEM
+        state["dz_max"] = self.dz_max
+        state["dz_max_vec"] = self.dz_max_vec
+        state["dz"] = self.dz
+        # update_DEM_min_and_max
+        return state

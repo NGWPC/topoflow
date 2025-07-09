@@ -136,6 +136,7 @@ from topoflow.utils import soil_trans_BC as stbc
 from topoflow.utils import rtg_files  ### (2020-01-22)
 from topoflow.utils import rti_files  ### (2020-01-22)
 from topoflow.utils import tf_utils  ## (for unit_test only)
+from topoflow.utils import BMI_base  ## for bypassing parent save_state_dict
 
 # For plotting the vertical profiles of theta and psi.
 import time
@@ -2606,6 +2607,48 @@ class infil_component(infil_base.infil_component):
             if (self.c_type[j]   != 'Scalar'): self.c_unit[j].close()
             
     #   close_input_files()
+
+    def save_state_dict(self):
+        ## infil_base does not work for super() since update() is overwritten, so call BMI_component directly
+        state = BMI_base.BMI_component.save_state_dict(self)
+        # read_input_files
+        state["Ks_list"] = self.Ks_list
+        state["qs_list"] = self.qs_list
+        state["qi_list"] = self.qi_list
+        state["qr_list"] = self.qr_list
+        state["pB_list"] = self.pB_list
+        state["pA_list"] = self.pA_list
+        state["lam_list"] = self.lam_list
+        state["eta_list"] = self.eta_list
+        state["c_list"] = self.c_list
+        state["qH_list"] = self.qH_list
+        # update_surface_influx
+        state["P_total"] = self.P_total
+        # update_theta & update_surface_BC_for_theta & update_bottom_BC_for_theta & enforce_theta_range
+        state["q"] = self.q
+        # update_saturation
+        state["Se"] = self.Se
+        # update_psi
+        state["p"] = self.p
+        # update_K
+        state["K"] = self.K
+        # update_Kbar
+        state["Kbar"] = self.Kbar
+        # update_v & update_bottom_BC_for_v
+        state["v"] = self.v
+        # update_infil_rate
+        state["IN"] = self.IN
+        state["v0"] = self.v0
+        # update_v0_integral
+        state["vol_v0"] = self.vol_v0
+        state["vol_IN"] = self.vol_IN
+        # update_Rg
+        state["Rg"] = self.Rg
+        # update_Rg_integral
+        state["vol_Rg"] = self.vol_Rg
+        # update_q0
+        state["q0"] = self.q0
+        return state
     #-------------------------------------------------------------------
 
 #-----------------------------------------------------------------------

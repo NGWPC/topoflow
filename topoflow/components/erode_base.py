@@ -85,6 +85,7 @@
 #-----------------------------------------------------------------------
 
 import numpy as np
+import pickle
 import os.path
 import time
 #----------------------
@@ -93,6 +94,7 @@ import time
 # from numpy import where, logical_and, logical_or
 
 from topoflow.components import d8_global
+from topoflow.components import d8_local
 
 from topoflow.utils import BMI_base
 from topoflow.utils import fill_pits
@@ -121,6 +123,7 @@ from topoflow.utils import rti_files
 
 #-----------------------------------------------------------------------
 class erosion_component( BMI_base.BMI_component ):
+    d8: "d8_global.d8_component | d8_local.d8_component"
 
     #-------------------------------------------------------------------
     def set_constants(self):
@@ -2585,6 +2588,15 @@ class erosion_component( BMI_base.BMI_component ):
     #   print_time_and_value()
     #-------------------------------------------------------------------
 
+    def load_state(self, data):
+        if isinstance(data, bytes):
+            data: dict = pickle.loads(data)
+        else:
+            data = dict(data) # make a shallow copy for manipulation
+        if "d8" in data:
+            self.d8.load_state(data["d8"])
+            del data["d8"]
+        return super().load_state(data)
 
 #---------------------------------------------------------------------------------
 # (2/15/12) These are not used by erode_d8_local.py but could possibly

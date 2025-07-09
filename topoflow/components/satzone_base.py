@@ -1878,6 +1878,29 @@ class satzone_component( infil_base.infil_component ):
                                             self.d_thaw, 'd_thaw', IDs )
             
     #   save_pixel_values()
+
+    def save_state_dict(self):
+        state = super().save_state_dict()
+        # read_input_files
+        state["Ks"] = self.Ks
+        state["qs"] = self.qs
+        state["th"] = self.th
+        # update_Sh
+        state["Sh"] = self.Sh
+        # update_Q_gw
+        state["Q_gw"] = self.Q_gw
+        # update_water_volume_change
+        state["dV"] = self.dV
+        state["dzw"] = self.dzw
+        # update_water_table
+        state["h_table"] = self.h_table
+        state["y"] = self.y
+        # update_seep_rate
+        state["GW"] = self.GW
+        state["h_last"] = self.h_last
+        # update_GW_integral
+        state["vol_GW"] = self.vol_GW
+        return state
     #-------------------------------------------------------------------
 
 #-----------------------------------------------------------------------
