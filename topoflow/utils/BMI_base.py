@@ -209,6 +209,7 @@ class BMI_component:
         self.comp_status      = 'Enabled'
         self.OVERWRITE_OK     = False   # Now in path_info.cfg; 2022-02-16
               
+        self._serialized = None
         # NB! This probably won't work here, because a driver
         #     may be instantiated later that then changes the
         #     current working directory.
@@ -595,6 +596,12 @@ class BMI_component:
     #   get_value()
     #-------------------------------------------------------------------                     
     def get_value_ptr(self, long_var_name):
+        # special cases for state serialization
+        if long_var_name == "serialization_create":
+            self._serialized = self.save_state()
+            return len(self._serialized)
+        elif long_var_name == "serialization_state":
+            return getattr(self, "_serialized", None)
 
         var_name = self.get_var_name( long_var_name )    
         return getattr(self, var_name)
@@ -649,6 +656,13 @@ class BMI_component:
         # val = self.get_value_ptr(long_var_name)
         # val[:] = value.reshape(val.shape)
         #----------------------------------------------- 
+        if long_var_name == "serialization_state":
+            self.load_state(value)
+            self._serialized = None
+            return
+        elif long_var_name == "serialization_free":
+            self._serialized = None
+            return
         var_name = self.get_var_name( long_var_name )
         setattr( self, var_name, value )
  
