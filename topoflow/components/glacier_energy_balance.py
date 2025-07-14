@@ -188,7 +188,9 @@ class glacier_component( glacier_base.glacier_component ):
         'glacier_ice__mass-per-volume_density': 'rho_ice',
         'glacier_ice__mass-specific_isobaric_heat_capacity': 'Cp_ice',
         'cryosphere__melt_volume_flux': 'M_total',
-        'cryosphere__domain_time_integral_of_melt_volume_flux' : 'vol_M_total'}
+        'cryosphere__domain_time_integral_of_melt_volume_flux' : 'vol_M_total',
+        "serialization_state": "_serialized"
+    }
     
     #-----------------------------------------------------------------
     # Note: We need to be careful with whether units are C or K,

@@ -144,7 +144,7 @@
 #      is_grid()
 #
 #-----------------------------------------------------------------------
-
+from __future__ import annotations
 import numpy as np
 import pickle
 import os, os.path
@@ -209,7 +209,7 @@ class BMI_component:
         self.comp_status      = 'Enabled'
         self.OVERWRITE_OK     = False   # Now in path_info.cfg; 2022-02-16
               
-        self._serialized = None
+        self._serialized: np.ndarray[np.uint8] | None = None
         # NB! This probably won't work here, because a driver
         #     may be instantiated later that then changes the
         #     current working directory.
@@ -442,6 +442,10 @@ class BMI_component:
     #-------------------------------------------------------------------
     def get_var_itemsize(self, long_var_name):
 
+        # special cases for state serialization
+        if long_var_name == "serialization_create":
+            return np.array([0], dtype=np.int64).itemsize
+
         # CSDMS BMI Python Example method
         ## return np.dtype(self.get_var_type(name)).itemsize
         
@@ -456,6 +460,10 @@ class BMI_component:
     #   get_var_itemsize()
     #-------------------------------------------------------------------
     def get_var_nbytes(self, long_var_name):
+
+        # special cases for state serialization
+        if long_var_name == "serialization_create":
+            return np.array([0], dtype=np.int64).nbytes
 
         # CSDMS BMI Python Example method
         # return self.get_value_ptr(long_var_name).nbytes
@@ -565,6 +573,12 @@ class BMI_component:
     #-------------------------------------------------------------------                     
     def get_value(self, long_var_name, dest):
 
+        # special cases for state serialization
+        if long_var_name == "serialization_create":
+            self._serialized = self.save_state()
+            dest[:] = [len(self._serialized)]
+            return dest
+        
         #------------------------------------------------------- 
         # Note: The value returned by getattr() will have rank
         #       and data type that goes with long_var_name.
@@ -599,9 +613,8 @@ class BMI_component:
         # special cases for state serialization
         if long_var_name == "serialization_create":
             self._serialized = self.save_state()
-            return len(self._serialized)
-        elif long_var_name == "serialization_state":
-            return getattr(self, "_serialized", None)
+            arr = np.array([len(self._serialized)], dtype=np.int64)
+            return arr
 
         var_name = self.get_var_name( long_var_name )    
         return getattr(self, var_name)
@@ -2463,11 +2476,14 @@ class BMI_component:
         }
 
 
-    def save_state(self):
-        return pickle.dumps(self.save_state_dict())
+    def save_state(self) -> np.ndarray[np.uint8]:
+        raw = pickle.dumps(self.save_state_dict())
+        return np.frombuffer(raw, np.uint8)
 
 
-    def load_state(self, data):
+    def load_state(self, data: dict | bytes | np.ndarray):
+        if isinstance(data, np.ndarray):
+            data = data.tobytes()
         if isinstance(data, bytes):
             data = pickle.loads(data)
         for name, value in data.items():
