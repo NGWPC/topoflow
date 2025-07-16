@@ -146,6 +146,7 @@
 #-----------------------------------------------------------------------
 from __future__ import annotations
 import numpy as np
+import ctypes
 import pickle
 import os, os.path
 import sys
@@ -613,7 +614,14 @@ class BMI_component:
         # special cases for state serialization
         if long_var_name == "serialization_create":
             self._serialized = self.save_state()
-            arr = np.array([len(self._serialized)], dtype=np.int64)
+            # get the system c_int size for appropriate messaging
+            int_size = ctypes.sizeof(ctypes.c_int)
+            if int_size == 4:
+                arr_dtype = np.int32
+            else:
+                arr_dtype = np.int64
+            # return a single item numpy array to better align with ngen expectations of data return types
+            arr = np.array([len(self._serialized)], dtype=arr_dtype)
             return arr
 
         var_name = self.get_var_name( long_var_name )    
