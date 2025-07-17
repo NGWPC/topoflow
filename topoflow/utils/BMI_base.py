@@ -445,7 +445,7 @@ class BMI_component:
 
         # special cases for state serialization
         if long_var_name == "serialization_create":
-            return np.array([0], dtype=np.int64).itemsize
+            return np.array([0], dtype=np.uint64).itemsize
 
         # CSDMS BMI Python Example method
         ## return np.dtype(self.get_var_type(name)).itemsize
@@ -464,7 +464,7 @@ class BMI_component:
 
         # special cases for state serialization
         if long_var_name == "serialization_create":
-            return np.array([0], dtype=np.int64).nbytes
+            return np.array([0], dtype=np.uint64).nbytes
 
         # CSDMS BMI Python Example method
         # return self.get_value_ptr(long_var_name).nbytes
@@ -614,15 +614,7 @@ class BMI_component:
         # special cases for state serialization
         if long_var_name == "serialization_create":
             self._serialized = self.save_state()
-            # get the system c_int size for appropriate messaging
-            int_size = ctypes.sizeof(ctypes.c_int)
-            if int_size == 4:
-                arr_dtype = np.int32
-            else:
-                arr_dtype = np.int64
-            # return a single item numpy array to better align with ngen expectations of data return types
-            arr = np.array([len(self._serialized)], dtype=arr_dtype)
-            return arr
+            return np.array([len(self._serialized)], dtype=np.uint64)
 
         var_name = self.get_var_name( long_var_name )    
         return getattr(self, var_name)
