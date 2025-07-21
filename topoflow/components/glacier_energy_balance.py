@@ -798,8 +798,18 @@ class glacier_component( glacier_base.glacier_component ):
         state["rho_ice"] = self.rho_ice
         state["h0_iwe"] = self.h0_iwe
         state["h_active_layer"] = self.h_active_layer
+        # extract_previous_swe
+        state["previous_swe"] = self.previous_swe
+        # extract_previous_snow_depth
+        state["previous_h_snow"] = self.previous_h_snow
+        # update_snow_meltrate
+        state["SM"] = self.SM
+        # update_SM_integral
+        state["vol_SM"] = self.vol_SM
         # update ice meltrate
         state["Ecci"] = self.Ecci
+        # enforce_max_ice_meltrate
+        state["IM"] = self.IM
         # update IM integral
         state["vol_IM"] = self.vol_IM
         # update combined meltrate
