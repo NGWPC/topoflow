@@ -369,6 +369,12 @@ class BMI_component:
 
         # CSDMS BMI Python Example method        
         # return str(self.get_value_ptr(long_var_name).dtype)
+        if long_var_name == "serialization_state":
+            return np.ubyte
+        elif long_var_name == "serialization_free":
+            return np.intc
+        elif long_var_name == "serialization_create":
+            return np.uint64
         
         var_name = self.get_var_name( long_var_name )  # (2/20/12)
 
@@ -446,6 +452,10 @@ class BMI_component:
         # special cases for state serialization
         if long_var_name == "serialization_create":
             return np.array([0], dtype=np.uint64).itemsize
+        elif long_var_name == "serialization_free":
+            return np.array([0], dtype=np.intc).itemsize
+        elif long_var_name == "serialization_state":
+            return np.array([0], dtype=np.uint64).itemsize
 
         # CSDMS BMI Python Example method
         ## return np.dtype(self.get_var_type(name)).itemsize
@@ -465,6 +475,14 @@ class BMI_component:
         # special cases for state serialization
         if long_var_name == "serialization_create":
             return np.array([0], dtype=np.uint64).nbytes
+        elif long_var_name == "serialization_free":
+            return np.array([0], dtype=np.intc).nbytes
+        elif long_var_name == "serialization_state":
+            serialized = getattr(self, "_serialized", None)
+            if serialized is None:
+                return 0
+            else:
+                return len(serialized)
 
         # CSDMS BMI Python Example method
         # return self.get_value_ptr(long_var_name).nbytes
@@ -616,6 +634,7 @@ class BMI_component:
             self._serialized = self.save_state()
             return np.array([len(self._serialized)], dtype=np.uint64)
 
+        # "serialiation_state" must be in the child class's _var_name_map as "_serialized" else it throws an error
         var_name = self.get_var_name( long_var_name )    
         return getattr(self, var_name)
 
@@ -675,6 +694,8 @@ class BMI_component:
             return
         elif long_var_name == "serialization_free":
             self._serialized = None
+            return
+        elif long_var_name == "serializtion_create":
             return
         var_name = self.get_var_name( long_var_name )
         setattr( self, var_name, value )
