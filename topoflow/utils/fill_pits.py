@@ -508,7 +508,7 @@ def fill_pits(DEM, DEM_type, nx, ny,
             nstr = str(n_closed) + ' of '
             if not(SILENT):
                 print('n_closed = ' + nstr + tstr)
-            time.sleep(float32(0.001))
+            time.sleep(0.001)
 
         #----------------------------------------
         # Get pixel in heap with min elevation,

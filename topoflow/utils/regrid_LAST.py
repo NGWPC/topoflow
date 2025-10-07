@@ -26,7 +26,7 @@
 
 #-------------------------------------------------------------------
 import numpy as np
-import gdal, osr  ## ogr
+from osgeo import gdal, osr  ## ogr
 import glob
 
 # import os.path
